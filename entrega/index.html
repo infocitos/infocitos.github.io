@@ -94,7 +94,7 @@
 
   <!-- Paso 1: datos para el sello -->
   <form id="datos" class="tarjeta oculto" autocomplete="on">
-    <p>Tus PDF se generan <b>a tu nombre</b>. Escribe tus datos una sola vez: aparecerán en cada página<span id="con-correo"> junto con tu correo <b id="correo1"></b></span>.</p>
+    <p>Tus PDF se generan <b>a tu nombre</b>. Escribe tus datos una sola vez.</p>
     <label for="nombre">Nombre y apellido</label>
     <input id="nombre" name="name" type="text" autocomplete="name" maxlength="60" required>
     <label for="celular">Celular</label>
@@ -126,7 +126,6 @@
       </select>
       <input id="celular" name="tel" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="16" placeholder="7xxxxxxx" required>
     </div>
-    <label class="check"><input id="acepto" type="checkbox" required> Acepto que mi nombre, mi correo y mi celular se impriman en mis PDF. Después no se pueden cambiar.</label>
     <div class="acciones"><button id="guardar" type="submit">Continuar</button></div>
     <div id="fallo-datos" class="aviso error oculto"></div>
   </form>
@@ -134,7 +133,8 @@
   <!-- Paso 2: archivos -->
   <section id="archivos" class="oculto">
     <div class="tarjeta">
-      <div class="sello">Cada página llevará: <b id="sello-texto"></b></div>
+      <p id="canjeado" class="sub oculto" style="margin:0 0 12px">Este pedido ya fue canjeado: tus PDF se generan siempre con los datos que registraste.</p>
+      <div class="sello">Tus datos: <b id="sello-texto"></b></div>
       <p class="sub" style="margin-top:12px">Cada PDF se prepara en el momento: tarda de unos segundos a un minuto. Puedes pedir varios a la vez.</p>
       <div id="lista"></div>
     </div>
@@ -184,12 +184,10 @@ async function iniciar() {
     mostrar('cargando', false);
     if (!r.ok) return error('fallo', r.error);
     if (!r.nombre) {
-      $('correo1').textContent = r.email;
-      mostrar('con-correo', !!r.email);
       mostrar('datos', true);
       $('datos').onsubmit = (e) => { e.preventDefault(); registrar(r); };
     } else {
-      pintarArchivos(r);
+      pintarArchivos(r, true);   // ya canjeado: solo sus descargas, con los datos guardados
     }
   } catch (e) {
     mostrar('cargando', false);
@@ -225,6 +223,11 @@ async function registrar(info) {
   boton.disabled = true;
   try {
     const r = await llamar({ action: 'registrar', t: token, nombre: $('nombre').value, celular });
+    if (!r.ok && /ya están registrados/.test(r.error || '')) {
+      // se canjeó en otra pestaña o dispositivo: mostrar las descargas con los datos que quedaron guardados
+      const ya = await llamar({ action: 'info', t: token });
+      if (ya.ok && ya.nombre) { mostrar('datos', false); return pintarArchivos(ya, true); }
+    }
     if (!r.ok) { boton.disabled = false; return error('fallo-datos', r.error); }
     mostrar('datos', false);
     pintarArchivos(Object.assign(info, { nombre: r.nombre, celular: r.celular, extras: r.extras || [] }));
@@ -234,7 +237,8 @@ async function registrar(info) {
   }
 }
 
-function pintarArchivos(r) {
+function pintarArchivos(r, canjeado) {
+  mostrar('canjeado', !!canjeado);
   $('sello-texto').textContent = [r.nombre, r.email, r.celular, 'Pedido ' + r.pedido].filter(Boolean).join(' · ');
   const extras = $('extras');
   extras.innerHTML = '';
@@ -287,7 +291,7 @@ function base64ABlob(b64) {
 async function descargar(a, boton, caja, estado) {
   boton.disabled = true;
   boton.innerHTML = '<span class="girando"></span> Preparando…';
-  estado.textContent = 'Poniendo tu sello en cada página… (hasta 1 minuto)';
+  estado.textContent = 'Preparando tu PDF… (hasta 1 minuto)';
   try {
     const r = await llamar({ action: 'archivo', t: token, clave: a.clave });
     if (!r.ok) throw new Error(r.error);
