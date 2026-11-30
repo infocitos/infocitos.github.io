@@ -506,8 +506,8 @@ footer.pie .pie-logo{height:52px;width:auto}
         <div class="suelto">
           <b data-precio="bloque">10 Bs</b>Un bloque suelto (unas 53 tarjetas)
           <label for="bloque-sel" class="suelto-lbl">Elige el bloque</label>
-          <select id="bloque-sel"><option value="0">01 · Farmacología básica</option><option value="1">02 · Betalactámicos</option><option value="2">03 · Otros antibióticos</option><option value="3">04 · Antihipertensivos</option><option value="4">05 · Anticoagulantes y antiagregantes</option><option value="5">06 · Antidiabéticos e insulinas</option><option value="6">07 · Analgésicos, AINE y opioides</option><option value="7">08 · Antiepilépticos</option><option value="8">09 · Psicofármacos</option><option value="9">10 · Corticoides e inmunosupresores</option><option value="10" disabled>11 · Cardiología (disponible desde el 13 de noviembre)</option></select>
-          <a class="suelto-btn" id="bloque-btn" href="https://infocitos.gumroad.com/l/farmacologia-bloque-0?wanted=true" target="_blank" rel="noopener">Comprar este bloque con tarjeta</a>
+          <select id="bloque-sel"><option value="0">01 · Farmacología básica</option><option value="1">02 · Betalactámicos</option><option value="2">03 · Otros antibióticos</option><option value="3">04 · Antihipertensivos</option><option value="4">05 · Anticoagulantes y antiagregantes</option><option value="5">06 · Antidiabéticos e insulinas</option><option value="6">07 · Analgésicos, AINE y opioides</option><option value="7">08 · Antiepilépticos</option><option value="8">09 · Psicofármacos</option><option value="9">10 · Corticoides e inmunosupresores</option><option value="10">11 · Cardiología</option></select>
+          <a class="suelto-btn" id="bloque-btn" href="https://payhip.com/buy?link=S059W" target="_blank" rel="noopener">Comprar este bloque con tarjeta</a>
           <p class="suelto-qr">¿Prefieres pagar con QR en Bs? <a id="bloque-wa" href="https://wa.me/59177343575?text=Hola%2C%20quiero%20comprar%20por%20QR%20un%20bloque%20suelto%20de%20Farmacolog%C3%ADa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te enviamos el QR.</p>
         </div>
         <div><b data-precio="pack">99 Bs</b>Farmacología + Microbiología (próximamente)</div>
@@ -529,10 +529,10 @@ footer.pie .pie-logo{height:52px;width:auto}
       <div id="pago-tarjeta" hidden>
         <ol class="pasos">
           <li>Paga con tarjeta de débito o crédito.</li>
-          <li>Descarga el manual al instante.</li>
+          <li>Recibes el mazo de Anki al instante y, en unos minutos, un correo con tu enlace para descargar los PDF a tu nombre.</li>
         </ol>
-        <a class="btn" style="margin-top:14px" href="https://infocitos.gumroad.com/l/farmacologia?wanted=true" target="_blank" rel="noopener">Comprar con tarjeta</a>
-        <p style="margin-top:10px;font-size:.85rem;color:var(--tinta-2)">El pago se hace en Gumroad, una tienda segura de productos digitales. Aceptan tarjeta y PayPal.</p>
+        <a class="btn" style="margin-top:14px" href="https://payhip.com/buy?link=HhKBM" target="_blank" rel="noopener">Comprar con tarjeta</a>
+        <p style="margin-top:10px;font-size:.85rem;color:var(--tinta-2)">El pago se hace en Payhip, una tienda segura de productos digitales. Acepta tarjeta y PayPal.</p>
       </div>
       <p class="nota">Material de estudio. No sustituye a las guías clínicas ni al criterio médico.</p>
     </div>
@@ -611,8 +611,8 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
   var R={
     incluye:"583 tarjetas en 11 bloques, de farmacología básica a cardiología. Dentro vienen <ul><li>64 esquemas de fisiopatología y mecanismos</li><li>119 casos clínicos con la respuesta razonada</li><li>32 algoritmos de tratamiento</li></ul>",
     formatos:"Recibes tres archivos: <ul><li>PDF para estudiar en el móvil, una tarjeta por página</li><li>PDF para imprimir a doble cara y recortar</li><li>Mazo de Anki (.apkg) listo para repetición espaciada</li></ul>",
-    pago:"Tienes dos formas: <ul><li>Con tarjeta de débito o crédito (o PayPal) en Gumroad, una tienda segura de productos digitales</li><li>Con QR desde la app de tu banco</li></ul>",
-    recibo:"<ul><li>Con tarjeta: la descarga es inmediata al terminar el pago.</li><li>Con QR: te lo enviamos a tu correo en cuanto verificamos el comprobante.</li></ul>",
+    pago:"Tienes dos formas: <ul><li>Con tarjeta de débito o crédito (o PayPal) en Payhip, una tienda segura de productos digitales</li><li>Con QR desde la app de tu banco</li></ul>",
+    recibo:"<ul><li>Con tarjeta: el mazo de Anki se descarga al terminar el pago, y en unos minutos te llega un correo con tu enlace para los PDF a tu nombre.</li><li>Con QR: te lo enviamos a tu correo en cuanto verificamos el comprobante.</li></ul>",
     act:"No. Las correcciones y mejoras son gratis: cuando sale una versión nueva, la recibes sin coste."
   };
   var btn=document.getElementById("dudas-btn"),panel=document.getElementById("dudas-panel"),
@@ -641,7 +641,9 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
   if(!sel) return;
   function pinta(){
     var n=sel.value, nom=sel.options[sel.selectedIndex].text.replace(/^\d+ · /,"");
-    btn.href="https://infocitos.gumroad.com/l/farmacologia-bloque-"+n+"?wanted=true";
+    // Productos de Payhip por bloque (0 = Farmacología básica … 10 = Cardiología)
+    var PAYHIP=["S059W","dAQil","1CAGr","jYSla","EZ2tn","Bs8SR","YQawx","4RPS3","E3vJI","Fraq2","im5r1"];
+    btn.href="https://payhip.com/buy?link="+PAYHIP[+n];
     wa.href="https://wa.me/59177343575?text="+encodeURIComponent("Hola, quiero comprar por QR el bloque de Farmacología: "+nom);
   }
   sel.addEventListener("change",pinta); pinta();
