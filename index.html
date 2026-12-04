@@ -292,6 +292,24 @@ footer.pie .pie-logo{height:52px;width:auto}
 /* QR de pago */
 .qr-img{display:block;margin-top:14px;max-width:320px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1.5px var(--linea)}
 .qr-img img{display:block;width:100%;height:auto}
+
+/* pack y Microbiología */
+.otros .pack,.otros .micro{display:flex;flex-direction:column;gap:4px;min-width:0;position:relative;isolation:isolate}
+.otros .pack{background:#fff;color:var(--tinta)}
+.otros .pack b{color:var(--petroleo)}
+.otros .pack::after{content:"";position:absolute;inset:-4px;border:3px solid #fff;border-radius:16px;filter:url(#crayon);opacity:.8;z-index:-1;pointer-events:none}
+.pack-chip{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#5b4283;color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.separado{font-size:.9rem;color:var(--tinta-2)}
+.otros .micro{background:#5b4283;color:#fff}
+.micro-tit{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.otros .micro b{color:#fff}
+.pack-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pack-links a{font-family:var(--display);font-weight:700;font-size:.95rem;text-decoration:none;border-radius:999px;padding:8px 14px}
+.pack .pack-links a{background:var(--petroleo);color:#fff}
+.pack .pack-links a:hover{background:var(--petroleo-osc)}
+.micro .pack-links a{background:#fff;color:#5b4283}
+.micro .pack-links a:hover{background:#efe9f7}
+@media (max-width:480px){.otros{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -387,6 +405,7 @@ footer.pie .pie-logo{height:52px;width:auto}
     <span class="eyebrow">Tarjetas de muestra</span>
     <h2>Toca cada tarjeta y compruébalo tú.</h2>
     <p>Así son por dentro: primero la idea en lenguaje cotidiano, después el término técnico.</p>
+    <p><a class="btn sec" href="muestra/">Descargar la muestra gratis en PDF (20 páginas)</a></p>
   </div>
   <div class="muestras">
     <button class="fc" type="button" aria-pressed="false" style="--bloque:#e4573d" aria-label="Tarjeta de efecto adverso. Toca para ver la respuesta."><span class="toca" aria-hidden="true"><span class="onda"></span><span class="onda o2"></span><svg viewBox="0 0 64 64" width="64" height="64"><path d="M26 34V13a5 5 0 0 1 10 0v15l11.5 2.6A7 7 0 0 1 53 37.4V44c0 9-6 15-15 15h-3c-5 0-8.500-2-11.500-6L13 39.500c-2-2.600-1-6 2-7 2.500-.8 4.500 0 6.500 2z" fill="#fff" stroke="#0b2536" stroke-width="3.2" stroke-linejoin="round"/><path d="M36 28v7M43 30v6" stroke="#0b2536" stroke-width="2.6" stroke-linecap="round" opacity=".45"/></svg></span>
@@ -510,7 +529,10 @@ footer.pie .pie-logo{height:52px;width:auto}
           <a class="suelto-btn" id="bloque-btn" href="https://payhip.com/buy?link=S059W" target="_blank" rel="noopener">Comprar este bloque con tarjeta</a>
           <p class="suelto-qr">¿Prefieres pagar con QR en Bs? <a id="bloque-wa" href="https://wa.me/59177343575?text=Hola%2C%20quiero%20comprar%20por%20QR%20un%20bloque%20suelto%20de%20Farmacolog%C3%ADa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te enviamos el QR.</p>
         </div>
-        <div><b data-precio="pack">120 Bs</b>Pack Farmacología + Microbiología completas · <a href="https://payhip.com/buy?link=vOXsC" target="_blank" rel="noopener">con tarjeta</a> o <a href="https://wa.me/59177343575?text=Hola%2C%20quiero%20comprar%20por%20QR%20el%20pack%20Farmacolog%C3%ADa%20%2B%20Microbiolog%C3%ADa" target="_blank" rel="noopener">por QR</a></div>
+        <div class="pack"><span class="pack-chip">La opción que más conviene</span><b data-precio="pack">120 Bs</b>Pack Farmacología + Microbiología completas <span class="separado">(por separado, <s data-precio="separado">158 Bs</s>)</span>
+          <span class="pack-links"><a href="https://payhip.com/buy?link=vOXsC" target="_blank" rel="noopener">Con tarjeta</a><a href="https://wa.me/59177343575?text=Hola%2C%20quiero%20comprar%20por%20QR%20el%20pack%20Farmacolog%C3%ADa%20%2B%20Microbiolog%C3%ADa" target="_blank" rel="noopener">Por QR</a></span></div>
+        <div class="micro"><b data-precio="micro">89 Bs</b><span class="micro-tit">Microbiología completa</span>15 bloques, de las bases al diagnóstico por síndromes. En colaboración con el Dr. Buhezo.
+          <span class="pack-links"><a href="https://payhip.com/buy?link=SRHYw" target="_blank" rel="noopener">Con tarjeta</a><a href="https://wa.me/59177343575?text=Hola%2C%20quiero%20comprar%20por%20QR%20las%20flashcards%20de%20Microbiolog%C3%ADa" target="_blank" rel="noopener">Por QR</a></span></div>
       </div>
     </div>
 
@@ -560,7 +582,7 @@ footer.pie .pie-logo{height:52px;width:auto}
 
 <script>
 (function(){
-  var P={BO:{lanz:"69 Bs",bloque:"10 Bs",pack:"120 Bs"},XX:{lanz:"7,99 USD",bloque:"1,50 USD",pack:"13,99 USD"}};
+  var P={BO:{lanz:"69 Bs",bloque:"10 Bs",pack:"120 Bs",micro:"89 Bs",separado:"158 Bs"},XX:{lanz:"7,99 USD",bloque:"1,50 USD",pack:"13,99 USD",micro:"9,99 USD",separado:"17,98 USD"}};
   var TZ={"America/La_Paz":"BO","America/Argentina/Buenos_Aires":"AR","America/Santiago":"CL","America/Bogota":"CO","America/Guayaquil":"EC","Europe/Madrid":"ES","America/Mexico_City":"MX","America/Asuncion":"PY","America/Lima":"PE","America/Montevideo":"UY","America/Caracas":"VE"};
   var sel=document.getElementById("pais");
   function pinta(){
